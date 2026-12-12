@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Пошаговая рабочая тетрадь для школьного проекта">
+<title>Мой первый проект</title>
+<style>
+:root{--ink:#172e62;--muted:#495775;--cream:#fff8df;--paper:#fffdf6;--pink:#ffabc9;--blue:#bde4fa;--yellow:#ffde75;--green:#c0e8c9;--line:#233a6e;--shadow:4px 5px 0 var(--line)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:1rem/1.53 "Trebuchet MS",Arial,sans-serif;background-color:#d6edfc;background-image:linear-gradient(#90bfe237 1px,transparent 1px),linear-gradient(90deg,#90bfe237 1px,transparent 1px);background-size:27px 27px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #315ee1;outline-offset:3px}button,.button{border:1.5px solid var(--line);border-radius:100px;padding:.66rem 1.15rem;font-weight:800;background:var(--paper);min-height:44px}button:hover{background:#e5f2ff}.primary{background:var(--ink);color:white;box-shadow:3px 4px 0 #7994c3}.primary:hover{background:#284685}.soft{background:var(--yellow)}.quiet{box-shadow:none;background:transparent}.wrap{width:min(1120px,calc(100% - 44px));margin:auto}.mast{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 0}.brand{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;text-align:left}.brand-mark{background:var(--yellow);border:1.5px solid var(--line);width:35px;height:35px;border-radius:10px;display:grid;place-items:center;transform:rotate(-8deg);font-size:21px}.nav,.actions,.chips{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.nav button{background:transparent;border-color:transparent}.nav [aria-current=page]{background:var(--paper);border-color:var(--line)}.hero{background:var(--cream);border:1.5px solid var(--line);box-shadow:var(--shadow);border-radius:28px;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;min-height:430px;overflow:hidden;padding:clamp(24px,5vw,62px);gap:24px}.kicker{display:inline-block;border:1.5px solid var(--line);padding:.22rem .75rem;border-radius:50px;background:var(--green);font-size:.875rem;font-weight:bold}.hero h1{font:900 clamp(3rem,7.15vw,6.6rem)/.93 Georgia,serif;letter-spacing:-.065em;margin:.21em 0 .22em}.hero h1 span{display:inline-block;background:var(--pink);padding:0 .09em .07em;transform:rotate(-3deg);border-radius:14px 28px 16px 30px}.hero p{max-width:37ch;font-size:1.11rem}.collage{position:relative;min-height:290px;isolation:isolate}.blob{position:absolute;inset:10% 3% 6% 3%;background:var(--blue);border-radius:48% 46% 41% 47%;transform:rotate(-9deg)}.sheet{position:absolute;inset:16% 17% 15% 13%;background:repeating-linear-gradient(#fffdf3 0 23px,#cedfed 24px,#fffdf3 25px);border:2px solid var(--line);border-radius:4px 14px 14px 4px;box-shadow:5px 6px 0 var(--line);transform:rotate(-9deg);display:grid;align-content:center;justify-items:center;gap:7px}.sheet b{font:700 clamp(1.3rem,3vw,2.1rem) Georgia,serif}.sheet span{font-weight:bold}.tape{position:absolute;width:37%;height:28px;background:#ffde75da;top:-14px;left:32%;transform:rotate(6deg);clip-path:polygon(0 0,100% 0,95% 22%,100% 43%,95% 67%,100% 100%,0 100%,5% 78%,0 60%,5% 36%)}.sticker{position:absolute;display:grid;place-items:center;border:1.5px solid var(--line);box-shadow:3px 4px 0 var(--line);font-size:2rem;font-weight:bold}.star{right:7%;top:5%;width:67px;height:67px;background:var(--yellow);border-radius:50%;transform:rotate(12deg)}.check{bottom:8%;right:5%;width:70px;height:65px;background:var(--green);border-radius:16px;transform:rotate(13deg)}.dot{width:24px;height:24px;background:var(--pink);bottom:4%;left:5%;border-radius:50%}.route{margin:28px 0;background:var(--pink);border:1.5px solid var(--line);border-radius:24px;padding:25px;box-shadow:var(--shadow)}.route h2,.panel h1,.resource h1{font:700 clamp(1.9rem,4vw,3rem)/1.07 Georgia,serif;margin:0 0 12px}.route-list{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.route-list button{border-radius:14px;text-align:left;background:var(--cream)}.route-list button:nth-child(2n){background:#eae0ff}.route-list button:last-child{background:var(--yellow)}.route-list button:hover{background:white}.route-list span{display:block;font-size:.86rem;color:var(--muted)}
+main{padding-bottom:32px}.hint{color:var(--muted);margin:0 0 1rem}.workspace{display:grid;grid-template-columns:245px 1fr;gap:20px;align-items:start}.rail,.panel,.resource{border:1.5px solid var(--line);border-radius:20px;background:var(--cream);padding:clamp(18px,3vw,32px);box-shadow:var(--shadow)}.rail{padding:16px;background:#eee3ff}.rail strong{display:block;margin-bottom:8px}.rail nav{display:grid;gap:6px}.rail button{text-align:left;border-radius:12px;padding:.55rem .65rem;background:transparent;border-color:transparent}.rail button[aria-current=step]{background:var(--paper);border-color:var(--line)}.rail progress{width:100%;accent-color:var(--ink)}.panel form{display:grid;gap:16px;margin-top:18px}.field{display:grid;gap:5px}.field label{font-weight:800}.field small{color:var(--muted);font-size:.9rem}.field input,.field textarea,.task-entry input{width:100%;border:1.5px solid #6c7ea2;background:var(--paper);border-radius:11px;padding:.68rem .78rem}.field input[type=date]{min-height:44px}.field textarea{min-height:80px;resize:vertical}.chips button{font-size:.9rem;padding:.38rem .8rem}.chips [aria-pressed=true]{background:var(--green)}details{border:1.5px solid var(--line);border-radius:13px;background:var(--paper);padding:12px 15px}details[open] summary{margin-bottom:8px}summary{cursor:pointer;font-weight:800}.tip{background:var(--blue);margin-top:16px}.tip p,details p{margin:.45rem 0}.form-actions{margin-top:8px}.status{font-size:.875rem;color:var(--muted);margin:14px 0 0}.tasks{padding:14px;background:#e6f4e7;border:1px solid var(--line);border-radius:14px}.tasks h2{font-size:1.07rem;margin:0 0 7px}.task-entry,.task-row{display:flex;align-items:center;gap:8px}.task-row{margin:.4rem 0}.task-row label{flex:1;overflow-wrap:anywhere}.task-row input{width:20px;height:20px;accent-color:var(--ink)}.task-row button{padding:.2rem .55rem;min-height:36px}.task-row.is-done label{text-decoration:line-through}.task-entry{margin-top:10px}.task-entry input{min-width:0}.resource{background:var(--cream)}.entries{display:grid;gap:10px}.example-grid,.start-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.example{background:var(--blue);border:1.5px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;align-items:start}.example:nth-child(2){background:#ffd4e3}.example:nth-child(3){background:var(--green)}.example h2{font:700 1.35rem/1.15 Georgia,serif;margin:0}.example p{flex:1}.start-grid button{border-radius:16px;min-height:75px;background:var(--blue)}.start-grid button:nth-child(2){background:var(--pink)}.start-grid button:nth-child(3){background:var(--yellow)}.document{background:white;border:1px solid #b0bad0;border-radius:10px;margin:18px 0 0;padding:24px}.document h2{font:700 1.7rem Georgia,serif;margin-top:0}.document dl{margin:0}.document dt{font-weight:bold;break-after:avoid}.document dd{margin:0 0 .7rem;white-space:pre-wrap;overflow-wrap:anywhere}.document dd:empty::after{content:"–"}.example-document dd:empty{display:none}.example-document dd:empty::after{content:""}footer{padding:0 0 20px;font-size:.9rem;color:var(--muted)}
+@media(max-width:820px){.hero{min-height:350px}.workspace{grid-template-columns:1fr}.rail nav{display:flex;flex-wrap:wrap}.rail progress{max-width:250px}.route-list{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 24px)}.mast{align-items:flex-start;flex-direction:column;gap:8px;padding:12px 0}.nav{gap:4px}.nav button{padding:.38rem .63rem}.hero{grid-template-columns:1fr;padding:22px;gap:0}.hero h1{font-size:clamp(3rem,12vw,4.7rem)}.collage{min-height:185px;max-width:300px;width:100%;margin:auto}.star,.check{width:48px;height:48px;font-size:1.4rem}.route{padding:16px}.route-list,.example-grid,.start-grid{grid-template-columns:1fr}.task-entry{flex-wrap:wrap}}
+@media print{body{background:white;color:black}.mast,footer,.no-print{display:none!important}.wrap{width:100%;margin:0}main{padding:0}.resource{padding:0;background:white;box-shadow:none;border:0}.document{padding:0;border:0;margin:0;font:11pt/1.35 Arial,sans-serif}.document h2{font-size:19pt}.document dd{margin-bottom:7pt}}
+</style>
+</head>
+<body>
+<header class="wrap mast">
+<button class="brand" data-go="home"><span class="brand-mark" aria-hidden="true">✦</span>Мой первый проект</button>
+<nav class="nav" aria-label="Разделы сайта">
+<button data-go="project">Мой проект</button><button data-go="guide">Справочник</button><button data-go="examples">Примеры</button>
+</nav>
+</header>
+<main id="main" class="wrap"></main>
+<footer class="wrap">Рабочая тетрадь для школьного проекта</footer>
+<script>
+"use strict";
+const stages = [
+ {title:"Выбираю идею", question:"Что ты хочешь сделать?", intro:"Проект начинается с конкретной задачи. Выбери то, что тебе интересно, и подумай, кому пригодится твоя работа.", fields:[
+  ["interest","Что тебе интересно?","Вспомни любимый урок, увлечение или то, о чём недавно захотелось узнать больше.","input"],
+  ["audience","Кому поможет твой проект?","Например, одноклассникам, младшим школьникам или новым ученикам.","input"],
+  ["problem","Что сейчас трудно или неудобно этим людям?","Опиши одну ситуацию, которую ты можешь улучшить."],
+  ["topic","Как назовёшь тему проекта?","Можно дать рабочее название и уточнить его позже.","input"]
+ ], tip:"Я люблю настольные игры. На перемене новички долго разбираются с правилами. Моя тема – «Памятка для новичков в настольной игре»."},
+ {title:"Продумываю продукт",question:"Какого результата ты ждёшь?",intro:"Представь, что кто-то уже воспользовался твоей работой. Что этот человек теперь сможет сделать?",fields:[
+  ["goal","Что изменится благодаря твоей работе?","Например, новый ученик сможет сам найти школьную библиотеку."],
+  ["product","Что ты создашь?","Назови формат и уточни, из чего будет состоять продукт."],
+  ["criterion","Как поймёшь, что продукт помогает?","Придумай простое задание, которое человек выполнит с твоим продуктом."]
+ ],tip:"Сделаю схему пути от входа до библиотеки. Отмечу лестницу и нужный этаж. Попрошу нового ученика найти библиотеку по схеме и посмотрю, понадобится ли ему подсказка."},
+ {title:"Составляю план",question:"Как ты будешь действовать?",intro:"Разбей работу на дела. Чтобы начать, придумай первый вариант продукта, который уже можно кому-то показать.",fields:[
+  ["sources","Что нужно узнать и где ты найдёшь информацию?","Запиши книги, сайты или людей, к которым обратишься."],
+  ["prototype","Какой первый вариант ты сделаешь?","Опиши небольшой образец. Например, календарь дежурств на одну неделю."],
+  ["resources","Что и кто тебе понадобится?","Укажи материалы, программы и людей, которые могут помочь."],
+  ["deadline","К какой дате закончишь?","Учитывай уроки, кружки и время на проверку.","date"],
+  ["time","Сколько у тебя времени?","Прикинь, сколько часов в неделю ты можешь уделить проекту.","input"],
+  ["minimum","Что точно успеешь сделать?","Подумай, что должно войти в готовую версию и что можно добавить при наличии времени."]
+ ],tip:"В понедельник уточню у учителя, какие растения есть в классе. Во вторник сделаю календарь ухода на неделю. Покажу его дежурным и оставлю пятницу на исправления."},
+ {title:"Создаю и проверяю",question:"Что получилось на деле?",intro:"Сделай продукт и предложи кому-нибудь им воспользоваться. Сравни результат с тем, чего ты хотел добиться.",fields:[
+  ["result","Что получилось и чем это отличается от замысла?","Назови готовый продукт. Если планы поменялись, объясни почему."],
+  ["test","Кому ты показал продукт и что выяснил?","Опиши одно задание для проверки и то, как человек с ним справился."],
+  ["revision","Что ты исправил после проверки?","Приведи один пример доработки и объясни, чем она помогла."]
+ ],tip:"Я дала подруге посмотреть видео о том, как делать бумажную закладку. Она повторила первые шаги, но запуталась на последнем сгибе. Я пересняла этот момент крупным планом, и со второй попытки у неё получилось."},
+ {title:"Готовлюсь к защите",question:"Что ты покажешь на защите?",intro:"Выбери один фрагмент продукта, который поможет слушателям понять, как им пользоваться.",fields:[
+  ["demo","Что ты покажешь слушателям?","Например, открой свою схему и предложи слушателям найти на ней библиотеку."],
+  ["lesson","Какой вывод ты сделаешь?","Расскажи, чему научился и что сделал бы иначе в следующий раз."]
+ ],tip:"Предложу слушателям найти в моём словарике незнакомое слово. Покажу, как добавить к толкованию пример из книги, и расскажу, какие объяснения пришлось упростить после проверки."}
+];
+
+const topics = [
+ ["Книги", "Сделай словарик трудных слов из любимой книги, чтобы её было проще читать."],
+ ["Игры", "Сделай памятку с правилами настольной игры для новичков."],
+ ["Спорт", "Составь схему школьного стадиона для тех, кто впервые приходит на секцию."],
+ ["Животные", "Подготовь памятку по уходу за питомцем, сверившись с надёжными источниками."],
+ ["Рисование", "Сними короткий урок по рисованию простого персонажа."],
+ ["Техника", "Сделай инструкцию по оформлению первого слайда для школьной презентации."],
+ ["Природа", "Сделай календарь ухода за растениями в классе."],
+ ["Свой вариант","Впиши своё увлечение и подумай, кому может пригодиться твоя идея."]
+];
+
+const guide = [
+ ["Чем проект отличается от исследования?","Исследование начинается с вопроса, ответ на который предстоит выяснить. Проект начинается с ситуации, которую хочется изменить, и замысла конкретного продукта. Возьмём тему «Школьная библиотека». Вопрос для исследования – «Какие книги чаще всего берут пятиклассники и почему?». Замысел проекта – сделать закладку со схемой полок, чтобы ребята могли сами найти книгу. Поиск информации может быть частью работы над проектом."],
+ ["Чем тема отличается от проблемы, цели и задач?","Тема называет, о чём проект. Проблема описывает, кому и что сейчас трудно. Цель показывает, какого изменения ты хочешь добиться. Возьмём проект «Памятка для игроков». Тема – правила настольной игры. Проблема – новички долго разбираются, как сделать первый ход. Цель – помочь им начать игру по короткой памятке. Задачи – выбрать основные правила, сделать памятку и проверить её с новичком."],
+ ["Как выбрать продукт?","Для быстрого поиска информации подойдёт словарик, карта или памятка. Для освоения действия – пошаговая инструкция или видео. Для самопроверки – карточки, викторина или игра. Чтобы выбрать, закончи фразу «После знакомства с моим продуктом человек сможет…» и примерь к ней два формата."],
+ ["Где искать информацию и как указать источник?","Начни с учебника, книги из школьной библиотеки или сайта музея. Если не знаешь, где искать, спроси учителя или библиотекаря. Сравни сведения из нескольких источников. Для книги запиши автора, название, год и нужные страницы. Для сайта – автора или организацию, название страницы, адрес и дату обращения. Если используешь чужую фотографию, запиши, откуда она, и проверь условия использования."],
+ ["Что делать, если времени мало?","Запиши дату сдачи и начни с версии, которая уже может помочь одному человеку. Например, сначала нарисуй маршрут от входа до библиотеки и попроси ученика пройти его по схеме. Оставь время на исправления. Другие маршруты можно добавить после проверки."],
+ ["Как проверить, что продукт помогает?","Дай человеку конкретное задание. Например, попроси нового ученика найти по твоей схеме библиотеку. Спроси, где он запутался, и посмотри, смог ли он выполнить задание самостоятельно. Запиши, что получилось и что стоит изменить."],
+ ["Что говорить на защите?","Назови проблему и объясни, кому она знакома. Расскажи, зачем ты выбрал этот продукт, как сделал и проверил его. Покажи, как им пользоваться. В конце сравни результат с замыслом и назови одно важное изменение после проверки."]
+];
+
+const examples = [
+ {name:"Подвиги Геракла",summary:"Карточки для одноклассников, которые путают события мифов.",problem:"Одноклассники путают, кого победил Геракл и как ему это удалось.",goal:"Помочь ребятам вспомнить сюжет мифов и проверить себя.",product:"Шесть двусторонних карточек с вопросом и ответом.",plan:"Выбрать мифы → свериться с текстом → сделать три пробные карточки → проверить их → закончить набор.",test:"Одноклассник отвечает на вопросы, затем сверяется с оборотом. Он путает два похожих вопроса, поэтому их формулировки уточняются.",demo:"Показать карточку до и после правки и предложить аудитории ответить."},
+ {name:"Путеводитель по школе",summary:"Схема для пятиклассников, которые ещё плохо знают здание.",problem:"Новым ученикам трудно найти библиотеку и кабинет на другом этаже.",goal:"Помочь пятиклассникам самостоятельно найти нужные помещения.",product:"Лист со схемой двух маршрутов от входа.",plan:"Пройти маршруты → отметить ориентиры → нарисовать схему → дать её прочитать новому ученику.",test:"Ученик идёт от входа в библиотеку по схеме. Если он путает две лестницы, на схему добавляется заметный ориентир.",demo:"Предложить слушателям показать маршрут от входа до библиотеки."},
+ {name:"Уход за растениями в классе",summary:"Календарь дежурств и короткие подсказки по уходу.",problem:"Дежурные забывают, кто проверял растения и когда за ними ухаживали.",goal:"Помочь дежурным согласовывать уход за растениями.",product:"Таблица дежурств и карточки по уходу за растениями в классе.",plan:"Уточнить названия растений и правила ухода → сделать таблицу → попробовать её с дежурными → внести правки.",test:"Дежурный находит своё дело и отмечает выполнение. Если отметку трудно заметить, в таблице выделяется отдельная колонка.",demo:"Показать, как дежурный находит задачу и отмечает её в таблице."}
+];
+
+const main = document.querySelector("#main");
+const storageKey = "first-school-project-v1";
+let saved = true;
+let data = {answers:{}, tasks:[], step:0};
+try {
+ const loaded = JSON.parse(localStorage.getItem(storageKey));
+ if (loaded && loaded.answers && Array.isArray(loaded.tasks) && stages[loaded.step]) data = loaded;
+} catch { saved = false; }
+
+function save() {
+ try {
+  localStorage.setItem(storageKey, JSON.stringify(data));
+  saved = true;
+ } catch { saved = false; }
+ const status = document.querySelector("#save-status");
+ if (status) status.textContent = saveMessage();
+}
+function saveMessage() {
+ return saved ? "Ответы сохраняются в этом браузере." : "Браузер не сохраняет ответы. Распечатай или сохрани материалы в PDF перед закрытием.";
+}
+function esc(value = "") {
+ return String(value).replace(/[&<>"']/g, character => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[character]));
+}
+function hasDraft() { return data.tasks.length > 0 || Object.values(data.answers).some(value => value.trim()); }
+function stepButton(stage,index) {
+ return `<button data-step="${index}"${data.step===index?' aria-current="step"':""}>${index + 1}. ${stage.title}</button>`;
+}
+function home() {
+ return `<section class="hero"><div>
+  <span class="kicker">Тетрадь школьника</span>
+  <h1>Мой первый<br><span>проект</span></h1>
+  <p>Придумай тему, создай продукт и подготовься рассказать о нём на защите.</p>
+  <div class="actions"><button class="primary" data-go="${hasDraft()?"project":"start"}">${hasDraft()?"Продолжить проект":"Начать проект"}</button><button data-go="examples">Посмотреть примеры</button></div>
+ </div><div class="collage" aria-hidden="true"><div class="blob"></div><div class="sheet"><i class="tape"></i><b>Мой проект</b><span>✓ Идея</span><span>✓ План</span><span>✓ Проверка</span></div><div class="sticker star">✦</div><div class="sticker check">✓</div><div class="sticker dot"></div></div></section>
+ <section class="route"><h2>Этапы проекта</h2><div class="route-list">${stages.map((stage,index)=>`<button data-step="${index}">${stage.title}</button>`).join("")}</div></section>`;
+}
+function start() {
+ return `<section class="resource"><h1>Что у тебя уже есть?</h1><p class="hint">Выбери, с какого этапа начать. К предыдущим вопросам всегда можно вернуться.</p><div class="start-grid"><button data-step="0">Пока нет идеи</button><button data-step="1">Есть тема, ищу продукт</button><button data-step="2">Уже знаю, что создам</button></div><details class="tip"><summary>У меня проект или исследование?</summary><p>${guide[0][1]}</p></details></section>`;
+}
+function field([key,label,hint,type]) {
+ const value = esc(data.answers[key] || "");
+ const attribute = `id="${key}" name="${key}" data-field="${key}" aria-describedby="${key}-hint"`;
+ return `<div class="field"><label for="${key}">${label}</label><small id="${key}-hint">${hint}</small>${type ? `<input ${attribute} type="${type==="date"?"date":"text"}" value="${value}">` : `<textarea ${attribute}>${value.startsWith("\n")?"\n":""}${value}</textarea>`}</div>`;
+}
+function topicPicker() {
+ const selected = topics.find(([topic]) => topic === data.answers.interest);
+ return `<div class="chips" aria-label="Увлечения">${topics.map(([topic],index)=>`<button type="button" data-topic="${index}" aria-pressed="${selected?.[0]===topic}">${topic}</button>`).join("")}</div><p class="hint" id="idea-hint" aria-live="polite">${selected?.[1] || "Если пока нет идеи, выбери увлечение и посмотри подсказку."}</p>`;
+}
+function taskRows() {
+ return data.tasks.map((task,index)=>`<div class="task-row${task.done?" is-done":""}"><input type="checkbox" id="task-${index}" data-task-check="${index}" ${task.done?"checked":""}><label for="task-${index}">${esc(task.text)}</label><button type="button" data-task-remove="${index}" aria-label="Убрать задачу: ${esc(task.text)}">×</button></div>`).join("");
+}
+function tasks() {
+ return `<section class="tasks"><h2>Мои дела</h2><div id="task-list">${taskRows()}</div><div class="task-entry"><input id="new-task" aria-label="Новое дело" placeholder="Например, набросать первый вариант схемы"><button type="button" data-action="add-task">Добавить</button></div></section>`;
+}
+function project() {
+ const index = data.step;
+ const stage = stages[index];
+ const complete = stages.filter(item=>item.fields.every(([key])=>data.answers[key]?.trim())).length;
+ return `<div class="workspace"><aside class="rail"><strong>Этапы твоего проекта</strong>
+ <nav aria-label="Этапы проекта">${stages.map(stepButton).join("")}</nav>
+ <p class="status">Заполнено этапов: ${complete} из ${stages.length}</p><progress aria-label="Заполненные этапы" max="5" value="${complete}"></progress></aside>
+ <section class="panel"><div class="kicker">Шаг ${index+1} из ${stages.length}</div><h1>${stage.question}</h1><p class="hint">${stage.intro}</p>
+ <details class="tip"><summary>Как это выглядит на примере</summary><p>${stage.tip}</p></details>
+ <form>${(index>0 && !data.answers.topic && index<3 ? [stages[0].fields[3], ...stage.fields] : stage.fields).map((item,fieldIndex)=>field(item)+(index===0&&fieldIndex===0?topicPicker():"")).join("")}
+ ${index===2||index===3?tasks():""}
+ <div class="actions form-actions">${index>0?`<button type="button" data-step="${index-1}">Назад</button>`:""}
+ ${index<4?`<button type="button" class="primary" data-step="${index+1}">Дальше</button>`:`<button type="button" class="primary" data-go="defense">Собрать план защиты</button>`}
+ <button type="button" class="soft" data-go="passport">Паспорт проекта</button></div></form>
+ <p class="status" id="save-status">${saveMessage()}</p></section></div>`;
+}
+function handbook() {
+ return `<section class="resource"><h1>Справочник</h1><div class="entries">${guide.map(([title,copy])=>`<details><summary>${title}</summary><p>${copy}</p></details>`).join("")}</div></section>`;
+}
+function gallery() {
+ return `<section class="resource"><h1>Примеры проектов</h1><p class="hint">Посмотри, как идея превращается в продукт и как его можно проверить.</p><div class="example-grid">${examples.map((item,index)=>`<article class="example"><h2>${item.name}</h2><p>${item.summary}</p><button data-example="${index}">Открыть пример</button></article>`).join("")}</div></section>`;
+}
+function definitions(rows) {
+ return `<dl>${rows.map(([title,value])=>`<dt>${esc(title)}</dt><dd>${esc(value||"")}</dd>`).join("")}</dl>`;
+}
+function example(index) {
+ const item = examples[index];
+ return `<section class="resource"><div class="actions no-print"><button data-go="examples">Все примеры</button><button class="primary" data-go="${hasDraft()?"project":"start"}">К своему проекту</button></div><article class="document"><h2>${item.name}</h2><p class="hint">Учебный пример</p>${definitions([["Проблема",item.problem],["Цель",item.goal],["Продукт",item.product],["План работы",item.plan],["Проверка и доработка",item.test],["Что показать на защите",item.demo]])}</article></section>`;
+}
+function documentView(kind) {
+ const a = data.answers;
+ const deadline = a.deadline ? a.deadline.split("-").reverse().join(".") : "";
+ const taskText = data.tasks.map(task=>`${task.done?"✓":"□"} ${task.text}`).join("\n");
+ const passport = kind === "passport";
+ const rows = passport ? [["Для кого",a.audience],["Проблема",a.problem],["Цель",a.goal],["Продукт",a.product],["Как проверю",a.criterion],["Первый образец",a.prototype],["Источники и материалы",[a.sources,a.resources].filter(Boolean).join("\n")],["Дела",taskText],["Срок и время на работу",[deadline,a.time].filter(Boolean).join(" · ")],["Объём работы",a.minimum]]
+  : [["1. Кому и в чём я хотел помочь",[a.audience,a.problem].filter(Boolean).join("\n")],["2. Какой продукт я задумал",[a.goal,a.product].filter(Boolean).join("\n")],["3. Как я работал над проектом",[a.prototype,taskText].filter(Boolean).join("\n")],["4. Что получилось и как я это проверил",[a.result,a.test,a.revision].filter(Boolean).join("\n")],["5. Что я покажу и какой вывод сделаю",[a.demo,a.lesson].filter(Boolean).join("\n")]];
+ return `<section class="resource"><div class="actions no-print"><button data-go="project">Вернуться к проекту</button><button class="primary" data-action="print">Печать / сохранить PDF</button></div><article class="document"><h2>${passport?"Паспорт проекта":"План выступления"}</h2>${definitions([["Тема",a.topic],...rows])}</article></section>`;
+}
+
+function render(view="home", index) {
+ document.querySelectorAll(".nav button").forEach(button=>{
+  const current = button.dataset.go === view || (button.dataset.go==="project" && ["start","passport","defense"].includes(view)) || (button.dataset.go==="examples" && view==="example");
+  if (current) button.setAttribute("aria-current","page");
+  else button.removeAttribute("aria-current");
+ });
+ const views = {home,start,project,guide:handbook,examples:gallery,example:()=>example(index),passport:()=>documentView("passport"),defense:()=>documentView("defense")};
+ main.innerHTML = views[view]();
+}
+
+function go(view, index) {
+ render(view,index);
+ window.scrollTo(0,0);
+ const target = main.querySelector("h1, h2");
+ if (target) {
+  target.setAttribute("tabindex","-1");
+  target.focus({preventScroll:true});
+ }
+}
+function addTask() {
+ const input = document.querySelector("#new-task");
+ const value = input.value.trim();
+ if (!value) {
+  input.focus();
+  return;
+ }
+ data.tasks.push({text:value,done:false});
+ document.querySelector("#task-list").innerHTML=taskRows();
+ input.value="";
+ input.focus();
+ save();
+}
+document.addEventListener("click", event=>{
+ const button = event.target.closest("button");
+ if (!button) return;
+ const {go:destination,step,example:exampleIndex,topic,action,taskRemove} = button.dataset;
+ if (destination) {
+  go(destination==="project" && !hasDraft() && !main.querySelector(".workspace") && !main.querySelector(".document") ? "start" : destination);
+ } else if (step!==undefined) {
+  data.step=Number(step);
+  save();
+  go("project");
+ } else if (exampleIndex!==undefined) {
+  go("example",Number(exampleIndex));
+ } else if (topic!==undefined) {
+  const [name, hint] = topics[Number(topic)];
+  const input = document.querySelector("#interest");
+  if (name!=="Свой вариант") {
+   input.value=name;
+   input.dispatchEvent(new Event("input",{bubbles:true}));
+  } else input.focus();
+  document.querySelectorAll("[data-topic]").forEach(chip=>chip.setAttribute("aria-pressed",String(chip===button)));
+  document.querySelector("#idea-hint").textContent=hint;
+ } else if (taskRemove!==undefined) {
+  data.tasks.splice(Number(taskRemove),1);
+  document.querySelector("#task-list").innerHTML=taskRows();
+  document.querySelector("#new-task").focus();
+  save();
+ } else if (action==="add-task") addTask();
+ else if (action==="print") window.print();
+});
+main.addEventListener("input",event=>{
+ const {field,taskCheck}=event.target.dataset;
+ if (field) {
+  data.answers[field]=event.target.value;
+  const complete=stages.filter(stage=>stage.fields.every(([key])=>data.answers[key]?.trim())).length;
+  main.querySelector(".rail progress").value=complete;
+  main.querySelector(".rail .status").textContent=`Заполнено этапов: ${complete} из ${stages.length}`;
+  if (field==="interest") {
+   const selected = topics.findIndex(([title])=>title===event.target.value);
+   main.querySelectorAll("[data-topic]").forEach(chip=>chip.setAttribute("aria-pressed",String(Number(chip.dataset.topic)===selected)));
+   main.querySelector("#idea-hint").textContent=topics[selected]?.[1]||"Если пока нет идеи, выбери увлечение и посмотри подсказку.";
+  }
+  save();
+ } else if (taskCheck!==undefined) {
+  data.tasks[Number(taskCheck)].done=event.target.checked;
+  event.target.closest(".task-row").classList.toggle("is-done",event.target.checked);
+  save();
+ }
+});
+main.addEventListener("submit",event=>event.preventDefault());
+main.addEventListener("keydown",event=>{
+ if (event.key==="Enter" && event.target.id==="new-task") {
+  event.preventDefault();
+  addTask();
+ }
+});
+render();
+</script>
+</body>
+</html>
